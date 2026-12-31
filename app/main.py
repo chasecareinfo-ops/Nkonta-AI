@@ -1,5 +1,10 @@
 from fastapi import FastAPI
 from routes import whatsapp
+from database import engine, Base, SessionLocal
+from models.sale import Sale
+
+# Ensure tables exist on startup
+Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="Ghana WhatsApp Sales Assistant")
 
